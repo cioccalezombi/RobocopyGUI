@@ -1,0 +1,51 @@
+RoboCopy GUI - Instrucciones de compilación
+=============================================
+
+Este es el código fuente completo de la app. Para generar el .exe final con
+tu ícono embebido, necesitás compilarlo una vez en una PC con Windows.
+
+PASO 1 - Instalar el SDK de .NET (una sola vez, gratis)
+---------------------------------------------------------
+Descargar e instalar el ".NET 8 SDK" desde:
+https://dotnet.microsoft.com/download/dotnet/8.0
+
+PASO 2 - Compilar
+---------------------------------------------------------
+1. Descomprimí esta carpeta en cualquier lugar, por ejemplo:
+   C:\Proyectos\RobocopyGUI
+
+2. Abrí "Símbolo del sistema" (cmd) o PowerShell en esa carpeta
+   (podés escribir "cmd" en la barra de direcciones del Explorador
+   estando parado en la carpeta, y apretar Enter).
+
+3. Ejecutá:
+
+   dotnet publish -c Release
+
+4. Cuando termine, el ejecutable final va a estar en:
+
+   bin\Release\net8.0-windows\win-x64\publish\RobocopyGUI.exe
+
+   Ese .exe es único, autocontenido (no necesita tener .NET instalado
+   en la PC donde lo uses), tiene el ícono embebido y funciona a doble
+   clic. Podés moverlo a cualquier carpeta y hacerle un acceso directo
+   donde quieras (escritorio, barra de tareas, etc.).
+
+PASO 3 - Usar la app
+---------------------------------------------------------
+- Elegís la carpeta origen (ej: D:\Musica\rancid)
+- Elegís la carpeta destino base (ej: E:\)
+- Por defecto, tildado "Crear subcarpeta automáticamente", así que
+  el resultado va a ser E:\rancid\ con todo el contenido adentro,
+  no los archivos sueltos.
+- "Copiar" deja el original intacto.
+- "Cortar (mover)" mueve el contenido y borra la carpeta origen
+  automáticamente si todo terminó bien (usa robocopy /MOVE).
+- El historial de carpetas usadas se guarda solo y aparece en los
+  desplegables la próxima vez que abrís el programa.
+
+Notas
+---------------------------------------------------------
+- robocopy.exe ya viene incluido en Windows, no hace falta instalar nada más.
+- Si algún día querés volver a compilar después de tocar el código,
+  repetís el paso 2 (dotnet publish -c Release).

@@ -1,0 +1,21 @@
+# Carpetas de compilación de .NET
+bin/
+obj/
+
+# Archivos de Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Publicación
+publish/
+*.pubxml
+*.pubxml.user
+
+# Historial que genera la app en runtime (no va en el repo)
+history.json
+
+# Varios de Windows
+Thumbs.db
+desktop.ini
